@@ -1,0 +1,79 @@
+server:
+  host: 0.0.0.0
+  port: 8000
+
+camera:
+  # ezviz, rtsp, file, webcam, or synthetic
+  source_type: synthetic
+  # Example for Ezviz C6C LAN RTSP. Replace verification code and IP.
+  # url: rtsp://admin:<device_verification_code>@127.0.0.1:554/ch1/main
+  url: ""
+  rtsp_transport: tcp
+  reconnect_seconds: 3
+  input_fps: 15
+  infer_fps: 10
+  frame_width: 960
+  preview_width: 640
+  preview_fps: 8
+
+ezviz:
+  app_key: ${EZVIZ_APP_KEY}
+  app_secret: ${EZVIZ_APP_SECRET}
+  access_token: ${EZVIZ_ACCESS_TOKEN}
+  device_serial: ${EZVIZ_DEVICE_SERIAL}
+  validate_code: ${EZVIZ_VALIDATE_CODE}
+  channel_no: 1
+  # 2-hls, 3-rtmp, 4-flv. HLS is easiest for OpenCV/FFmpeg.
+  protocol: 2
+  quality: 2
+  expire_seconds: 604800
+  auto_configure_h264: true
+
+pose:
+  # yolo uses Ultralytics YOLO pose. synthetic is automatic for synthetic camera source.
+  provider: yolo
+  model_path: yolo11n-pose.pt
+  confidence: 0.35
+  device: auto
+  max_people: 1
+  image_size: 640
+
+risk:
+  window_seconds: 3
+  model_path: ../model/artifacts/k3da_all_risk_classifier.pt
+  model_blend: 0.45
+  low_threshold: 0.22
+  medium_threshold: 0.35
+  high_threshold: 0.60
+  fall_threshold: 0.82
+  fall_confirm_seconds: 1.5
+
+events:
+  data_dir: data/events
+  snapshot_quality: 90
+  cooldown_seconds: 10
+
+large_model:
+  enabled: false
+  # OpenAI-compatible vision endpoint, for example vLLM serving Qwen2.5-VL.
+  base_url: http://127.0.0.1:9000/v1
+  api_key: ""
+  model: Qwen2.5-VL-7B-Instruct
+  timeout_seconds: 20
+
+privacy:
+  save_raw_snapshot: false
+  draw_skeleton_snapshot: true
+  allow_management_live_preview: false
+
+# Disabled by default. When enabled, only L3/L4 raw evidence is encrypted in memory
+# for public keys registered by authorized apps; normal frames are never retained.
+encrypted_evidence:
+  enabled: false
+  elder_id: elder-001
+  backend_url: https://your-backend.example.com
+  edge_token: ${EDGE_INGEST_TOKEN}
+  minimum_level: 3
+  recipient_refresh_seconds: 300
+  jpeg_quality: 78
+  retention_hours: 168

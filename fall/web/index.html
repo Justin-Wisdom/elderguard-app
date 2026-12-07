@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ElderGuard 跌倒风险前置预警</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="monitor">
+        <div class="video-panel">
+          <img id="stream" src="/stream.mjpg" alt="实时监测画面" />
+        </div>
+        <aside class="side">
+          <div class="brand">
+            <span class="mark"></span>
+            <div>
+              <h1>ElderGuard</h1>
+              <p>居家跌倒风险前置预警</p>
+            </div>
+          </div>
+
+          <div class="risk-card" id="riskCard">
+            <span class="risk-label" id="riskLabel">正常</span>
+            <strong id="riskScore">0.00</strong>
+            <p id="riskReasons">等待姿态数据</p>
+          </div>
+
+          <div class="metrics">
+            <div><span>人体倾角</span><b id="bodyAngle">0°</b></div>
+            <div><span>髋部下降</span><b id="hipDrop">0 px/s</b></div>
+            <div><span>高度比例</span><b id="heightRatio">1.00</b></div>
+            <div><span>识别帧数</span><b id="frames">0</b></div>
+          </div>
+
+          <div class="actions">
+            <button id="startBtn">启动</button>
+            <button id="stopBtn" class="secondary">停止</button>
+          </div>
+        </aside>
+      </section>
+
+      <section class="events">
+        <div class="section-title">
+          <h2>风险事件</h2>
+          <span id="runningState">连接中</span>
+        </div>
+        <div id="eventList" class="event-list"></div>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
